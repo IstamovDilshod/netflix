@@ -261,15 +261,28 @@ class UpdateProgressView(APIView):
         film_id = request.data.get('film_id')
         progress = request.data.get('progress', 0)
         completed = request.data.get('completed', False)
+        episode_id = request.data.get('episode_id', None)
 
-        history, _ = WatchHistory.objects.update_or_create(
-            user=request.user,
-            film_id=film_id,
-            episode_id=request.data.get('episode_id'),
-            defaults={'progress': progress, 'completed': completed}
-        )
-        return Response({'status': 'ok'})
+        if not film_id:
+            return Response({'detail': 'film_id kerak'}, status=400)
 
+        try:
+            history, _ = WatchHistory.objects.update_or_create(
+                user=request.user,
+                film_id=film_id,
+                episode_id=episode_id,
+                defaults={
+                    'progress': progress,
+                    'completed': completed,
+                }
+            )
+            return Response({'status': 'ok', 'id': history.id})
+        except Exception as e:
+            return Response({'detail': str(e)}, status=400)
+
+    def delete(self, request):
+        WatchHistory.objects.filter(user=request.user).delete()
+        return Response({'message': 'Tarix tozalandi'})
 
 # ─── ADMIN STATISTIKA ─────────────────────────────────────────────────────────
 

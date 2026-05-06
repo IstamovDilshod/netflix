@@ -8,7 +8,7 @@ from .views import (
     AdminStatsView, 
 )
 
-urlpatterns = [
+urlpatterns = [ 
     # Auth
     path('register/', RegisterView.as_view(), name='register'),
     path('login/', LoginView.as_view(), name='login'),
@@ -34,6 +34,7 @@ urlpatterns = [
     # Tarix
     path('history/', WatchHistoryListView.as_view(), name='watch-history'),
     path('history/progress/', UpdateProgressView.as_view(), name='update-progress'),
+    path('history/clear/', UpdateProgressView.as_view(), name='clear-history'),
 
     # Admin
     path('admin/stats/', AdminStatsView.as_view(), name='admin-stats'),
